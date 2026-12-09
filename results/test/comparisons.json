@@ -1,0 +1,138 @@
+[
+  {
+    "a": "xfmr_pretrained",
+    "b": "xfmr_scratch",
+    "question": "Does pretraining help the same network?",
+    "results": [
+      {
+        "metric": "dominant_acc",
+        "difference": -0.005405405405405461,
+        "ci95": [
+          -0.05587121782894339,
+          0.041891067121595425
+        ],
+        "share_of_resamples_A_better": 0.372
+      },
+      {
+        "metric": "log_loss",
+        "difference": -0.01442813006462873,
+        "ci95": [
+          -0.07290111831644217,
+          0.049685373061372294
+        ],
+        "share_of_resamples_A_better": 0.668
+      },
+      {
+        "metric": "nm_auroc",
+        "difference": -0.023662650602409685,
+        "ci95": [
+          -0.05915931613224797,
+          0.009212996354449585
+        ],
+        "share_of_resamples_A_better": 0.085
+      }
+    ]
+  },
+  {
+    "a": "xfmr_pretrained",
+    "b": "logreg_pca",
+    "question": "Does the pretrained transformer beat the best simple baseline?",
+    "results": [
+      {
+        "metric": "dominant_acc",
+        "difference": -0.005405405405405461,
+        "ci95": [
+          -0.04860590680491953,
+          0.03785079600148098
+        ],
+        "share_of_resamples_A_better": 0.374
+      },
+      {
+        "metric": "log_loss",
+        "difference": 0.048762980810498124,
+        "ci95": [
+          0.0014428993263512911,
+          0.10162399343271437
+        ],
+        "share_of_resamples_A_better": 0.023
+      },
+      {
+        "metric": "nm_auroc",
+        "difference": -0.03701204819277104,
+        "ci95": [
+          -0.07217755017283617,
+          -0.0065186767311775015
+        ],
+        "share_of_resamples_A_better": 0.01
+      }
+    ]
+  },
+  {
+    "a": "xfmr_probe",
+    "b": "logreg_pca",
+    "question": "Frozen transformer embeddings vs. PCA, same classifier",
+    "results": [
+      {
+        "metric": "dominant_acc",
+        "difference": -0.013513513513513487,
+        "ci95": [
+          -0.059949598725450776,
+          0.03553508100966552
+        ],
+        "share_of_resamples_A_better": 0.266
+      },
+      {
+        "metric": "log_loss",
+        "difference": 0.09874938979780046,
+        "ci95": [
+          0.05147689554030909,
+          0.1467431645857728
+        ],
+        "share_of_resamples_A_better": 0.0
+      },
+      {
+        "metric": "nm_auroc",
+        "difference": -0.03378313253012044,
+        "ci95": [
+          -0.07264263731060612,
+          0.003504960569474513
+        ],
+        "share_of_resamples_A_better": 0.034
+      }
+    ]
+  },
+  {
+    "a": "logreg_pca",
+    "b": "prior",
+    "question": "Is there fate signal in the day-2 transcriptome at all?",
+    "results": [
+      {
+        "metric": "dominant_acc",
+        "difference": 0.21621621621621623,
+        "ci95": [
+          0.13383661920776527,
+          0.30215699006875474
+        ],
+        "share_of_resamples_A_better": 1.0
+      },
+      {
+        "metric": "log_loss",
+        "difference": -0.5294979914816914,
+        "ci95": [
+          -0.6454431153053495,
+          -0.4197696336354707
+        ],
+        "share_of_resamples_A_better": 1.0
+      },
+      {
+        "metric": "nm_auroc",
+        "difference": 0.3382650602409638,
+        "ci95": [
+          0.28506953166944965,
+          0.3868708518340199
+        ],
+        "share_of_resamples_A_better": 1.0
+      }
+    ]
+  }
+]

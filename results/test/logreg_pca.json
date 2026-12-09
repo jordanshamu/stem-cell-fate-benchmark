@@ -1,0 +1,84 @@
+{
+  "arm": "logreg_pca",
+  "stage": "test",
+  "n_cells": 376,
+  "n_clones": 267,
+  "chosen": {
+    "C": 0.01
+  },
+  "candidates": null,
+  "metrics": {
+    "dominant_acc": {
+      "value": 0.6621621621621622,
+      "ci95": [
+        0.609547254816521,
+        0.7135182998819363
+      ]
+    },
+    "macro_f1": {
+      "value": 0.3541301655515269,
+      "ci95": [
+        0.29839305181094716,
+        0.5361762411404886
+      ]
+    },
+    "log_loss": {
+      "value": 0.8887735941661282,
+      "ci95": [
+        0.7797381044366998,
+        1.0156386695945252
+      ]
+    },
+    "nm_auroc": {
+      "value": 0.8382650602409638,
+      "ci95": [
+        0.7850695316694497,
+        0.8868708518340199
+      ]
+    },
+    "nm_pearson": {
+      "value": 0.5955580031911528,
+      "ci95": [
+        0.4999209157215471,
+        0.6805565637495004
+      ]
+    },
+    "ece": {
+      "value": 0.06191531557103771,
+      "ci95": [
+        0.045640344138948255,
+        0.11521118797601912
+      ]
+    }
+  },
+  "per_seed": null,
+  "timing": {
+    "train_seconds": 0.06,
+    "search_seconds": 0.06,
+    "predict_ms_per_1k_cells": 0.57,
+    "note": "test-stage records load frozen weights; training time is in the validation record"
+  },
+  "notes": {
+    "converged": true
+  },
+  "config_hash": "28153bdccd425874",
+  "provenance": {
+    "git_commit": "6fec674fc8beba72847a527cdae56d51eb815275",
+    "code_changes_not_committed": false,
+    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48434365103",
+    "ci_run_number": "4",
+    "runner": "GitHub Actions 1000000006",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "cpu_count": 2,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "torch": "2.15.0+cpu"
+    },
+    "finished_utc": "2026-12-09T23:52:52Z",
+    "seconds": 0.6
+  }
+}
