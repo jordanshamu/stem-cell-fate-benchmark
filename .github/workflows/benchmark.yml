@@ -1,0 +1,89 @@
+name: benchmark
+
+# Runs one stage of the benchmark on GitHub's CPU runners and commits what it produced.
+# 1. stage=val: download, prepare, pretrain, train every model, choose settings on
+#    validation, freeze them (results/frozen.json + models/).
+# 2. stage=test: score the frozen models once on the test clones.
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "val (train, choose settings, freeze) or test (score the frozen models once)"
+        type: choice
+        options: [val, test]
+        default: val
+      rerun_reason:
+        description: "Only when re-running a stage that already ran. Logged in results/RERUN_LOG.jsonl."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      STAGE: ${{ inputs.stage }}
+      RERUN_REASON: ${{ inputs.rerun_reason }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install (CPU-only PyTorch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e .
+      - name: Machine
+        run: nproc && free -g && python -c "import torch; print('torch', torch.__version__, 'threads', torch.get_num_threads())"
+      - name: Restore raw data
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: larry-invitro-raw-v1
+      - name: Download and check hashes
+        run: |
+          if [ -s configs/data_manifest.json ]; then
+            fatebench download
+          else
+            fatebench download --pin
+          fi
+      - name: Restore processed data
+        id: processed
+        uses: actions/cache@v4
+        with:
+          path: data/processed
+          key: processed-${{ hashFiles('configs/benchmark.yaml', 'configs/data_manifest.json', 'src/fatebench/prepare.py', 'src/fatebench/io.py', 'src/fatebench/labels.py', 'src/fatebench/splits.py', 'src/fatebench/tokenizer.py') }}
+      - name: Prepare
+        if: steps.processed.outputs.cache-hit != 'true'
+        run: fatebench prepare
+      - name: Run stage
+        run: |
+          if [ -n "$RERUN_REASON" ]; then
+            fatebench run --stage "$STAGE" --rerun-reason "$RERUN_REASON"
+          else
+            fatebench run --stage "$STAGE"
+          fi
+      - name: Report
+        run: fatebench report
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for path in results figures models README.md configs/data_manifest.json; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Benchmark $STAGE stage: results from run ${{ github.run_number }}"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
