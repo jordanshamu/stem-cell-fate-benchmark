@@ -1,0 +1,130 @@
+{
+  "arm": "mlp_genes",
+  "stage": "val",
+  "n_cells": 397,
+  "n_clones": 280,
+  "chosen": {
+    "lr": 0.0003,
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "candidates": [
+    {
+      "lr": 0.0003,
+      "val_log_loss": 1.0703238248825073,
+      "best_epoch": 4,
+      "epochs_run": 9,
+      "seconds": 1.5
+    },
+    {
+      "lr": 0.001,
+      "val_log_loss": 1.1124842166900635,
+      "best_epoch": 2,
+      "epochs_run": 7,
+      "seconds": 1.1
+    }
+  ],
+  "metrics": {
+    "dominant_acc": {
+      "value": 0.68,
+      "ci95": [
+        0.6256003694581281,
+        0.7382259363672976
+      ]
+    },
+    "macro_f1": {
+      "value": 0.2958700682378385,
+      "ci95": [
+        0.26667032479220487,
+        0.38038520615385685
+      ]
+    },
+    "log_loss": {
+      "value": 1.04866587234455,
+      "ci95": [
+        0.920585409661286,
+        1.1929501965037677
+      ]
+    },
+    "nm_auroc": {
+      "value": 0.8492763651040766,
+      "ci95": [
+        0.7935758352185154,
+        0.9051004029596895
+      ]
+    },
+    "nm_pearson": {
+      "value": 0.6197196709164537,
+      "ci95": [
+        0.5277788149616035,
+        0.7115699760759788
+      ]
+    },
+    "ece": {
+      "value": 0.059861905857842006,
+      "ci95": [
+        0.04377167021367314,
+        0.1199369376271461
+      ]
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "dominant_acc": 0.6746666666666666,
+      "macro_f1": 0.2984106488891869,
+      "log_loss": 1.0703313896630502,
+      "nm_auroc": 0.8440292913567433,
+      "nm_pearson": 0.6059147235262634,
+      "ece": 0.07337691819903175
+    },
+    {
+      "seed": 1,
+      "dominant_acc": 0.6533333333333333,
+      "macro_f1": 0.2885107376283847,
+      "log_loss": 1.07698300405411,
+      "nm_auroc": 0.8478925214784063,
+      "nm_pearson": 0.6043382169753192,
+      "ece": 0.06518455581215221
+    },
+    {
+      "seed": 2,
+      "dominant_acc": 0.6586666666666666,
+      "macro_f1": 0.2882852847673427,
+      "log_loss": 1.0635850246925729,
+      "nm_auroc": 0.8531972553768091,
+      "nm_pearson": 0.621012291352444,
+      "ece": 0.0501337390688115
+    }
+  ],
+  "timing": {
+    "train_seconds": 5.0,
+    "search_seconds": 6.1,
+    "predict_ms_per_1k_cells": 85.99,
+    "note": "test-stage records load frozen weights; training time is in the validation record"
+  },
+  "notes": {},
+  "config_hash": "324342d4aa0325a2",
+  "provenance": {
+    "git_commit": "e54ca2adb95200a29ba44c55890172c9459604a5",
+    "code_changes_not_committed": true,
+    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48387261229",
+    "ci_run_number": "2",
+    "runner": "GitHub Actions 1000000003",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 2,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "torch": "2.15.0+cpu"
+    },
+    "finished_utc": "2026-12-09T20:26:48Z",
+    "seconds": 7.5
+  }
+}

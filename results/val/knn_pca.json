@@ -1,0 +1,95 @@
+{
+  "arm": "knn_pca",
+  "stage": "val",
+  "n_cells": 397,
+  "n_clones": 280,
+  "chosen": {
+    "k": 30
+  },
+  "candidates": [
+    {
+      "k": 10,
+      "val_log_loss": 1.1262716396479162
+    },
+    {
+      "k": 30,
+      "val_log_loss": 1.0408555537435613
+    },
+    {
+      "k": 100,
+      "val_log_loss": 1.124956126441685
+    }
+  ],
+  "metrics": {
+    "dominant_acc": {
+      "value": 0.648,
+      "ci95": [
+        0.5924047193175564,
+        0.7042318555130254
+      ]
+    },
+    "macro_f1": {
+      "value": 0.29731566785938696,
+      "ci95": [
+        0.2561953060155644,
+        0.3861983726853083
+      ]
+    },
+    "log_loss": {
+      "value": 1.0408555537435613,
+      "ci95": [
+        0.9188027470683247,
+        1.1750527770849633
+      ]
+    },
+    "nm_auroc": {
+      "value": 0.8752810932364643,
+      "ci95": [
+        0.8229109655927674,
+        0.923674510729658
+      ]
+    },
+    "nm_pearson": {
+      "value": 0.6365664315808119,
+      "ci95": [
+        0.5461471523549962,
+        0.718892057551
+      ]
+    },
+    "ece": {
+      "value": 0.06753585417051082,
+      "ci95": [
+        0.04439099301555001,
+        0.12618732431382126
+      ]
+    }
+  },
+  "per_seed": null,
+  "timing": {
+    "train_seconds": 0.0,
+    "search_seconds": 0.0,
+    "predict_ms_per_1k_cells": 19.25,
+    "note": "test-stage records load frozen weights; training time is in the validation record"
+  },
+  "notes": {},
+  "config_hash": "324342d4aa0325a2",
+  "provenance": {
+    "git_commit": "e54ca2adb95200a29ba44c55890172c9459604a5",
+    "code_changes_not_committed": true,
+    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48387261229",
+    "ci_run_number": "2",
+    "runner": "GitHub Actions 1000000003",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 2,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "torch": "2.15.0+cpu"
+    },
+    "finished_utc": "2026-12-09T20:26:23Z",
+    "seconds": 1.3
+  }
+}

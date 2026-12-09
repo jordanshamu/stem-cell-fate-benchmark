@@ -1,0 +1,100 @@
+{
+  "arm": "logreg_pca",
+  "stage": "val",
+  "n_cells": 397,
+  "n_clones": 280,
+  "chosen": {
+    "C": 0.01
+  },
+  "candidates": [
+    {
+      "C": 0.01,
+      "val_log_loss": 0.9928174287236403,
+      "converged": true
+    },
+    {
+      "C": 0.1,
+      "val_log_loss": 1.0764901863098508,
+      "converged": true
+    },
+    {
+      "C": 1.0,
+      "val_log_loss": 1.2875187569032795,
+      "converged": true
+    }
+  ],
+  "metrics": {
+    "dominant_acc": {
+      "value": 0.688,
+      "ci95": [
+        0.6356164383561644,
+        0.7437562970426124
+      ]
+    },
+    "macro_f1": {
+      "value": 0.33802952053746377,
+      "ci95": [
+        0.2891914478898337,
+        0.44800922740761173
+      ]
+    },
+    "log_loss": {
+      "value": 0.9928174287236403,
+      "ci95": [
+        0.8765548358459161,
+        1.117142638270099
+      ]
+    },
+    "nm_auroc": {
+      "value": 0.8664014299717465,
+      "ci95": [
+        0.8063970421811449,
+        0.9227737150906029
+      ]
+    },
+    "nm_pearson": {
+      "value": 0.6325957084481346,
+      "ci95": [
+        0.5299247853293705,
+        0.7270558390057603
+      ]
+    },
+    "ece": {
+      "value": 0.06237610390440158,
+      "ci95": [
+        0.046203380594049326,
+        0.12031427697620442
+      ]
+    }
+  },
+  "per_seed": null,
+  "timing": {
+    "train_seconds": 1.21,
+    "search_seconds": 7.07,
+    "predict_ms_per_1k_cells": 0.88,
+    "note": "test-stage records load frozen weights; training time is in the validation record"
+  },
+  "notes": {
+    "converged": true
+  },
+  "config_hash": "324342d4aa0325a2",
+  "provenance": {
+    "git_commit": "e54ca2adb95200a29ba44c55890172c9459604a5",
+    "code_changes_not_committed": true,
+    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48387261229",
+    "ci_run_number": "2",
+    "runner": "GitHub Actions 1000000003",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 2,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "torch": "2.15.0+cpu"
+    },
+    "finished_utc": "2026-12-09T20:26:31Z",
+    "seconds": 8.3
+  }
+}

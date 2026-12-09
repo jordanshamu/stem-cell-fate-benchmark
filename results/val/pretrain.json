@@ -1,0 +1,129 @@
+{
+  "steps": 2186,
+  "planned_steps": 2186,
+  "epochs": 1.29,
+  "cells_seen": 139848,
+  "train_cells": 108680,
+  "heldout_cells": 2318,
+  "seconds": 2957.7,
+  "heldout_loss_start": 7.62027781653492,
+  "heldout_loss_end": 4.484356393242952,
+  "heldout_acc_end": 0.0839970164336758,
+  "chance_acc": 0.0005,
+  "most_common_gene_acc": 0.005318634677678347,
+  "most_common_gene_at_rank_acc": 0.0055845663882792,
+  "history": [
+    {
+      "step": 0,
+      "seconds": 0.0,
+      "heldout_loss": 7.62027781653492,
+      "heldout_acc": 0.0005293424123577392
+    },
+    {
+      "step": 218,
+      "seconds": 287.7,
+      "train_loss": 7.009546279907227,
+      "heldout_loss": 6.986955288729405,
+      "heldout_acc": 0.006183681817088136
+    },
+    {
+      "step": 436,
+      "seconds": 571.8,
+      "train_loss": 6.5716938972473145,
+      "heldout_loss": 6.515282086425864,
+      "heldout_acc": 0.010466543153437117
+    },
+    {
+      "step": 654,
+      "seconds": 859.1,
+      "train_loss": 5.602097988128662,
+      "heldout_loss": 5.566999154974202,
+      "heldout_acc": 0.026876157936527034
+    },
+    {
+      "step": 872,
+      "seconds": 1144.7,
+      "train_loss": 5.241742134094238,
+      "heldout_loss": 5.150024881067136,
+      "heldout_acc": 0.04148119631385193
+    },
+    {
+      "step": 1090,
+      "seconds": 1431.5,
+      "train_loss": 4.919486999511719,
+      "heldout_loss": 4.903552904305945,
+      "heldout_acc": 0.053271095498183395
+    },
+    {
+      "step": 1308,
+      "seconds": 1726.0,
+      "train_loss": 4.84374475479126,
+      "heldout_loss": 4.737976325343885,
+      "heldout_acc": 0.06270301484564857
+    },
+    {
+      "step": 1526,
+      "seconds": 2019.6,
+      "train_loss": 4.694708824157715,
+      "heldout_loss": 4.624272468456568,
+      "heldout_acc": 0.07379514448641755
+    },
+    {
+      "step": 1744,
+      "seconds": 2314.4,
+      "train_loss": 4.5442094802856445,
+      "heldout_loss": 4.555619103758068,
+      "heldout_acc": 0.07795770072904887
+    },
+    {
+      "step": 1962,
+      "seconds": 2606.5,
+      "train_loss": 4.562122344970703,
+      "heldout_loss": 4.51236475545734,
+      "heldout_acc": 0.08353985707754866
+    },
+    {
+      "step": 2180,
+      "seconds": 2902.4,
+      "train_loss": 4.5032806396484375,
+      "heldout_loss": 4.4849839887313605,
+      "heldout_acc": 0.08467072495849474
+    },
+    {
+      "step": 2186,
+      "seconds": 2926.7,
+      "train_loss": 4.567214012145996,
+      "heldout_loss": 4.484356393242952,
+      "heldout_acc": 0.0839970164336758
+    }
+  ],
+  "encoder": {
+    "n_genes": 2000,
+    "context_length": 128,
+    "d_model": 128,
+    "n_layers": 4,
+    "n_heads": 4,
+    "d_ff": 512,
+    "dropout": 0.1
+  },
+  "parameters": 1066112,
+  "provenance": {
+    "git_commit": "e54ca2adb95200a29ba44c55890172c9459604a5",
+    "code_changes_not_committed": true,
+    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48387261229",
+    "ci_run_number": "2",
+    "runner": "GitHub Actions 1000000003",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 2,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "torch": "2.15.0+cpu"
+    },
+    "finished_utc": "2026-12-09T20:26:21Z",
+    "seconds": 2962.0
+  }
+}

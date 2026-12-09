@@ -1,0 +1,107 @@
+{
+  "arms": {
+    "prior": {},
+    "knn_pca": {
+      "k": 30
+    },
+    "logreg_pca": {
+      "C": 0.01
+    },
+    "logreg_genes": {
+      "C": 0.001
+    },
+    "mlp_genes": {
+      "lr": 0.0003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "weights": {
+        "0": {
+          "file": "mlp_genes_seed0.pt",
+          "sha256": "d4d55de552a9a43cd8d2cab7fa8bb903a991196d8abbd58da395b2236c62f638"
+        },
+        "1": {
+          "file": "mlp_genes_seed1.pt",
+          "sha256": "ca596d82a4a5d87bc08c63ddf56057b04cd5e5c972fef1cff2890f4c17656cdc"
+        },
+        "2": {
+          "file": "mlp_genes_seed2.pt",
+          "sha256": "29bff2cc338f5195a8dee7a6b479a879660962e531246cc7426ff3bfb9f7bee5"
+        }
+      }
+    },
+    "xfmr_probe": {
+      "C": 0.01
+    },
+    "xfmr_scratch": {
+      "lr": 0.0003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "weights": {
+        "0": {
+          "file": "xfmr_scratch_seed0.pt",
+          "sha256": "bf6e95988ed8107a5ab3a831d0776ee569dc7d959a7fc2f2f1c9d663e47e03a8"
+        },
+        "1": {
+          "file": "xfmr_scratch_seed1.pt",
+          "sha256": "ddd5cadf1b719f2e9e0eece61f8c53cf8b9bfaf04e2c1e5c8cd89eeb9a0b12f1"
+        },
+        "2": {
+          "file": "xfmr_scratch_seed2.pt",
+          "sha256": "85ebb6ef9f27c0d51753436ee6f69de155bbc447d0bf52d2050027be49eba7bf"
+        }
+      }
+    },
+    "xfmr_pretrained": {
+      "lr": 0.0003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "weights": {
+        "0": {
+          "file": "xfmr_pretrained_seed0.pt",
+          "sha256": "7e8bbe437167c4af3ebc5bda6e136472fd28860ce40e4d2af227775fd1eaa5b5"
+        },
+        "1": {
+          "file": "xfmr_pretrained_seed1.pt",
+          "sha256": "adab23c811f5510e8857f5f9497742e6642b9c696667ebbcc40f167b3fd28c60"
+        },
+        "2": {
+          "file": "xfmr_pretrained_seed2.pt",
+          "sha256": "1f6c13e4ac6a59516ea9ea7eb02876375273c81b40d7c50828e9113e4439bdd5"
+        }
+      }
+    }
+  },
+  "encoder_sha256": "baf02d5adb9499f1721eef4d928573d4bfe57629b875c6ca44696057d00d607f",
+  "reference_baseline": "logreg_pca",
+  "config_hash": "324342d4aa0325a2",
+  "split_manifest_sha256": "fd487e51ff5b5a764dfba297f4b67e00d10e409e89998987e55665460349bf56",
+  "data_summary_config_hash": "324342d4aa0325a2",
+  "frozen_by": {
+    "git_commit": "e54ca2adb95200a29ba44c55890172c9459604a5",
+    "code_changes_not_committed": true,
+    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48387261229",
+    "ci_run_number": "2",
+    "runner": "GitHub Actions 1000000003",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 2,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "torch": "2.15.0+cpu"
+    },
+    "finished_utc": "2026-12-09T20:46:19Z",
+    "seconds": null
+  }
+}

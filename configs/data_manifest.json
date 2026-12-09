@@ -1,0 +1,22 @@
+{
+  "source": "https://kleintools.hms.harvard.edu/paper_websites/state_fate2020/",
+  "files": {
+    "stateFate_inVitro_normed_counts.mtx.gz": {
+      "sha256": "afb42ce438e271aec07819a02d46cfc1e6157c0527f18f45911c7386c3c8b45e",
+      "bytes": 2065554808
+    },
+    "stateFate_inVitro_gene_names.txt.gz": {
+      "sha256": "5672e137bcac196851b8dc44311b40fe61c428d6fd726dfae320b3fe5ddfffcd",
+      "bytes": 65687
+    },
+    "stateFate_inVitro_clone_matrix.mtx.gz": {
+      "sha256": "26258702f8ccb7c98884d4f91bdcd1d6f552d7f2dd5125358efe7ade2fdcc50d",
+      "bytes": 197714
+    },
+    "stateFate_inVitro_metadata.txt.gz": {
+      "sha256": "c88e02cc512205e7033e28bf512f5d0dd43b98ba547fdd4a196b4bd9b62d7c07",
+      "bytes": 2214511
+    }
+  },
+  "pinned_utc": "2026-12-09T19:35:04Z"
+}
