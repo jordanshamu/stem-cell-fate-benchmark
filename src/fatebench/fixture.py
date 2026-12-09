@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 FATES = ["Neutrophil", "Monocyte", "Baso", "Erythroid"]
+UNDIFF = "Undifferentiated"  # the label the real metadata file uses
 
 
 def _write_mtx(path: Path, rows, cols, vals, shape, field: str) -> None:
@@ -41,12 +42,12 @@ def write_fixture(out_dir: str | Path, seed: int = 0, n_clones: int = 90, n_gene
         mixed = rng.random() < 0.3
         n_d2 = rng.integers(1, 4)
         for _ in range(n_d2):
-            cells.append((2, "undiff", c, FATES[main]))
+            cells.append((2, UNDIFF, c, FATES[main]))
         if rng.random() < 0.1:
             cells.append((2, FATES[main], c, FATES[main]))  # already mature on day 2
         if c % 17 == 5:
             n_late = 2
-            late = ["undiff", "undiff"]  # no mature output: unlabeled clone
+            late = [UNDIFF, UNDIFF]  # no mature output: unlabeled clone
         else:
             n_late = rng.integers(1, 6)
             late = []
@@ -54,15 +55,15 @@ def write_fixture(out_dir: str | Path, seed: int = 0, n_clones: int = 90, n_gene
                 if mixed and rng.random() < 0.45:
                     late.append(FATES[rng.integers(len(FATES))])
                 elif rng.random() < 0.15:
-                    late.append("undiff")
+                    late.append(UNDIFF)
                 else:
                     late.append(FATES[main])
         for a in late:
-            cells.append((int(rng.choice([4, 6])), a, c, None if a == "undiff" else a))
+            cells.append((int(rng.choice([4, 6])), a, c, None if a == UNDIFF else a))
     for _ in range(150):  # no barcode
         t = int(rng.choice([2, 4, 6]))
-        a = "undiff" if t == 2 or rng.random() < 0.5 else FATES[rng.integers(len(FATES))]
-        cells.append((t, a, None, None if a == "undiff" else a))
+        a = UNDIFF if t == 2 or rng.random() < 0.5 else FATES[rng.integers(len(FATES))]
+        cells.append((t, a, None, None if a == UNDIFF else a))
     order = rng.permutation(len(cells))
     cells = [cells[i] for i in order]
     n_cells = len(cells)
@@ -70,7 +71,7 @@ def write_fixture(out_dir: str | Path, seed: int = 0, n_clones: int = 90, n_gene
     rows, cols, vals = [], [], []
     for i, (_t, annot, _c, primed) in enumerate(cells):
         rate = base.copy()
-        if annot != "undiff":
+        if annot != UNDIFF:
             rate[programs[annot]] += 4.0
         elif primed is not None:
             rate[programs[primed]] += 0.9

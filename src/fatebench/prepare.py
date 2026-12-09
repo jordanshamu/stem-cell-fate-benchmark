@@ -75,13 +75,17 @@ def _extract_genes(counts_path: Path, keep_genes: np.ndarray, n_cells: int, n_ge
         r_parts.append(rows[m])
         c_parts.append(nc[m].astype(np.int32))
         v_parts.append(np.log1p(vals[m]).astype(np.float32))
-    X = sp.csr_matrix(
-        (np.concatenate(v_parts), (np.concatenate(r_parts), np.concatenate(c_parts))),
-        shape=(n_cells, keep_genes.size),
-        dtype=np.float32,
-    )
+    # concatenate one array at a time and drop its chunks, to keep peak memory low
+    rows = np.concatenate(r_parts)
+    r_parts.clear()
+    cols = np.concatenate(c_parts)
+    c_parts.clear()
+    vals = np.concatenate(v_parts)
+    v_parts.clear()
+    X = sp.coo_matrix((vals, (rows, cols)), shape=(n_cells, keep_genes.size)).tocsr()
+    del rows, cols, vals
     X.sum_duplicates()
-    return X
+    return X.astype(np.float32, copy=False)
 
 
 def prepare(cfg: dict, raw_dir: Path, out_dir: Path, results_dir: Path) -> dict:

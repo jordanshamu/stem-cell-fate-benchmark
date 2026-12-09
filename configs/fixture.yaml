@@ -29,7 +29,7 @@ metadata_columns:
 labels:
   origin_time: 2
   fate_times: [4, 6]
-  undiff_label: undiff
+  undiff_label: Undifferentiated
   require_undiff_at_origin: true
   min_mature_relatives: 1
   neutrophil_label: Neutrophil

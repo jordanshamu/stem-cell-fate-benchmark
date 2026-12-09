@@ -31,7 +31,7 @@ metadata_columns:
 labels:
   origin_time: 2          # predict from day-2 cells
   fate_times: [4, 6]      # ...using what their clone-mates became on days 4 and 6
-  undiff_label: undiff
+  undiff_label: Undifferentiated   # the file's label (the data page says 'undiff')
   require_undiff_at_origin: true   # only cells not yet differentiated on day 2
   min_mature_relatives: 1
   neutrophil_label: Neutrophil
