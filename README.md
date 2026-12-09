@@ -148,6 +148,11 @@ Validation run: [CI run 2](https://github.com/jordanshamu/stem-cell-fate-benchma
 
 <!-- RESULTS:END -->
 
+The validation stage ran twice. After the first run, pretraining's step planner was
+fixed (it had used 49 of its 75 minutes), and every grid whose chosen value sat on an
+edge got one more value beyond that edge. Both changes were made before the test set
+was touched; details in [docs/DESIGN.md](docs/DESIGN.md#changes-after-the-first-validation-run).
+
 ## What the original paper found, for context
 
 These come from Weinreb et al. (2020). Their task definitions and test sets differ from

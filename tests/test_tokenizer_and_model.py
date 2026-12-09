@@ -94,3 +94,29 @@ def test_classifier_shape_and_soft_ce():
     target = torch.eye(4)[[0, 2, 3]]
     expected = torch.nn.functional.cross_entropy(logits, torch.tensor([0, 2, 3]))
     assert torch.allclose(soft_cross_entropy(logits, target), expected)
+
+
+def _pretrain_cfg(**over):
+    cfg = dict(seed=0, heldout_fraction=0.1, lr=1e-3, weight_decay=0.0, max_minutes=10.0,
+               max_steps=30, warmup_steps=5, batch_size=16, mask_rate=0.15)
+    cfg.update(over)
+    return cfg
+
+
+def test_pretraining_runs_its_planned_steps():
+    from fatebench.neural import pretrain
+
+    tokens = np.random.default_rng(0).integers(N_SPECIAL, N_SPECIAL + 20, (200, 8)).astype(np.int32)
+    _, info = pretrain(tokens, small_cfg(), _pretrain_cfg(), log=lambda *_: None)
+    assert info["stopped_by"] == "planned steps"
+    assert info["steps"] == 30 and info["plans"][0]["at_step"] == 20
+
+
+def test_pretraining_stops_on_its_time_budget():
+    from fatebench.neural import pretrain
+
+    tokens = np.random.default_rng(0).integers(N_SPECIAL, N_SPECIAL + 20, (200, 8)).astype(np.int32)
+    _, info = pretrain(tokens, small_cfg(), _pretrain_cfg(max_minutes=1e-5, max_steps=10_000),
+                       log=lambda *_: None)
+    assert info["stopped_by"] == "time budget"
+    assert info["steps"] < 10_000

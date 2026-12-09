@@ -96,7 +96,6 @@ def pretrain(tokens: np.ndarray, enc_cfg: EncoderConfig, pcfg: dict, log=print) 
     bs = pcfg["batch_size"]
     n = train_tok.shape[0]
     history = []
-    start = time.time()
     step, epoch, cells_seen = 0, 0, 0
     eval_every = max(planned // 10, 25)
 
@@ -106,8 +105,18 @@ def pretrain(tokens: np.ndarray, enc_cfg: EncoderConfig, pcfg: dict, log=print) 
         progress = min(1.0, (s - warm) / max(planned - warm, 1))
         return pcfg["lr"] * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * progress)))
 
+    t_eval = time.time()
     loss0, acc0 = _masked_eval(model, eval_tok, enc_cfg.n_genes, seed + 1)
+    eval_seconds = time.time() - t_eval
     history.append({"step": 0, "seconds": 0.0, "heldout_loss": loss0, "heldout_acc": acc0})
+    plans, stopped_by, t20 = [], "planned steps", None
+    start = time.time()
+
+    def replan(step: int, elapsed: float, per_step: float) -> int:
+        # leave time for the ~10 held-out evaluations still to come
+        remaining = budget - elapsed - 10 * eval_seconds
+        return int(min(pcfg["max_steps"], max(step + remaining / per_step, step + 1)))
+
     done = False
     while not done:
         perm = torch.randperm(n, generator=g)
@@ -123,11 +132,22 @@ def pretrain(tokens: np.ndarray, enc_cfg: EncoderConfig, pcfg: dict, log=print) 
             step += 1
             cells_seen += x.shape[0]
             elapsed = time.time() - start
-            if step == 20:
-                per_step = elapsed / 20
-                planned = int(min(pcfg["max_steps"], max(budget / per_step, 21)))
+            # Plan the step count from measured speed. The first steps run slower, so the
+            # plan is redone at steps 100 and 250 from the speed since step 20. All of this
+            # happens inside the warm-up, before the cosine schedule starts to decay.
+            if step in (20, 100, min(250, warm - 1)) and (step == 20 or t20 is not None):
+                if step == 20:
+                    t20 = elapsed
+                    per_step = elapsed / 20
+                else:
+                    per_step = (elapsed - t20) / (step - 20)
+                planned = replan(step, elapsed, per_step)
                 eval_every = max(planned // 10, 25)
-                log(f"pretrain: {per_step * 1000:.0f} ms/step, planning {planned} steps")
+                plans.append({"at_step": step, "ms_per_step": round(per_step * 1000, 1), "planned_steps": planned})
+                log(f"pretrain: {per_step * 1000:.0f} ms/step at step {step}, planning {planned} steps")
+            if elapsed > budget * 1.05:
+                stopped_by = "time budget"
+                planned = step
             if step % eval_every == 0 or step >= planned:
                 hl, ha = _masked_eval(model, eval_tok, enc_cfg.n_genes, seed + 1)
                 history.append(
@@ -148,6 +168,9 @@ def pretrain(tokens: np.ndarray, enc_cfg: EncoderConfig, pcfg: dict, log=print) 
         "train_cells": int(n),
         "heldout_cells": int(eval_tok.shape[0]),
         "seconds": round(time.time() - start, 1),
+        "budget_seconds": budget,
+        "stopped_by": stopped_by,
+        "plans": plans,
         "heldout_loss_start": loss0,
         "heldout_loss_end": final_loss,
         "heldout_acc_end": final_acc,

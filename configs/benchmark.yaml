@@ -1,6 +1,11 @@
 # Every setting the benchmark uses. Written before any model saw the data.
 # Changing anything below after the test run changes the config hash, and the
 # test stage will refuse to run again without a recorded reason.
+#
+# One change after the first validation run (before any test run): every tuned model
+# had picked a value at the edge of its grid, so each grid got one more value beyond
+# the edge that was picked (logistic regression C, MLP and transformer learning rates).
+# See docs/DESIGN.md, "Changes after the first validation run".
 
 data:
   base_url: https://kleintools.hms.harvard.edu/paper_websites/state_fate2020/
@@ -76,7 +81,7 @@ finetune:
   max_epochs: 12
   patience: 3
   head_lr: 0.001
-  encoder_lr_grid: [0.0001, 0.0003]   # chosen on validation log loss with seed 0
+  encoder_lr_grid: [0.0001, 0.0003, 0.001]   # chosen on validation log loss with seed 0
   weight_decay: 0.01
   seeds: [0, 1, 2]
 
@@ -86,14 +91,14 @@ mlp:
   batch_size: 64
   max_epochs: 40
   patience: 5
-  lr_grid: [0.0003, 0.001]
+  lr_grid: [0.0001, 0.0003, 0.001]
   weight_decay: 0.0001
   seeds: [0, 1, 2]
 
 baselines:
-  logreg_pca_C: [0.01, 0.1, 1.0]
-  logreg_genes_C: [0.001, 0.01, 0.1]
-  probe_C: [0.01, 0.1, 1.0]
+  logreg_pca_C: [0.001, 0.01, 0.1, 1.0]
+  logreg_genes_C: [0.0001, 0.001, 0.01, 0.1]
+  probe_C: [0.001, 0.01, 0.1, 1.0]
   knn_k: [10, 30, 100]
   max_iter: 3000
 

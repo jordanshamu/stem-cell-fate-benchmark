@@ -101,6 +101,28 @@ their cells. All models share the same resamples, so differences are paired.
 their frozen settings. The report gives the score inflation and the share of test cells that
 had a sister in training.
 
+## Changes after the first validation run
+
+The validation stage ran twice. Both changes below were made before the test set was
+touched, and they apply the same rule to every model. The first run's numbers are still
+in git: commit `293e1fa`, `results/val/`.
+
+1. **Pretraining used 49 of its 75 minutes.** It planned its step count from the first
+   20 steps, at about 2.1 s per step. Those steps run slower than the steady pace of
+   about 1.3 s per step, so it planned 2,186 steps and stopped while the held-out loss
+   was still falling. Pretraining now re-plans at steps 100 and 250 from the speed
+   measured since step 20, sets aside time for the remaining held-out evaluations, and
+   stops hard at 105% of the budget. All of this happens inside the 300-step warm-up,
+   so the learning-rate decay is planned once, from the measured speed.
+2. **Every tuned model picked a value at the edge of its grid.** These were the three
+   logistic regressions (smallest C), the MLP (smallest learning rate) and both
+   fine-tuned transformers (largest learning rate). The best setting could lie beyond
+   the grid, and an under-tuned baseline is the most common objection to
+   foundation-model comparisons. Each grid got one more value beyond the edge it picked.
+   Nearest neighbors had picked k = 30, inside its grid, so its grid didn't change.
+
+The re-run's reason is logged in `results/RERUN_LOG.jsonl`.
+
 ## Engineering
 
 - The raw expression matrix (about 130,000 cells by 25,000 genes) is read in chunks.
