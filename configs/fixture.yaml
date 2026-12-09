@@ -1,0 +1,105 @@
+# Tiny settings for the synthetic fixture: used by tests and the CI smoke run only.
+
+data:
+  base_url: null
+  files:
+    counts: stateFate_inVitro_normed_counts.mtx.gz
+    genes: stateFate_inVitro_gene_names.txt.gz
+    clones: stateFate_inVitro_clone_matrix.mtx.gz
+    metadata: stateFate_inVitro_metadata.txt.gz
+  raw_dir: data/fixture/raw
+  processed_dir: data/fixture/processed
+  manifest: null
+
+paths:
+  results: data/fixture/results
+  models: data/fixture/models
+  figures: data/fixture/figures
+  readme: data/fixture/README.md
+
+metadata_columns:
+  time: Time point
+  annotation: Cell type annotation
+  population: Starting population
+  well: Well
+  library: Library
+  spring_x: SPRING-x
+  spring_y: SPRING-y
+
+labels:
+  origin_time: 2
+  fate_times: [4, 6]
+  undiff_label: undiff
+  require_undiff_at_origin: true
+  min_mature_relatives: 1
+  neutrophil_label: Neutrophil
+  monocyte_label: Monocyte
+
+splits:
+  salt: fatebench-v1
+  train_buckets: 60
+  val_buckets: 20
+
+features:
+  n_genes: 80
+  n_bins: 10
+  min_mean: 0.0
+  n_pcs: 8
+  reference_sample: 2000
+  seed: 0
+
+tokenizer:
+  context_length: 24
+
+encoder:
+  d_model: 32
+  n_layers: 2
+  n_heads: 2
+  d_ff: 64
+  dropout: 0.1
+
+pretrain:
+  max_minutes: 0.5
+  max_steps: 40
+  batch_size: 32
+  lr: 0.001
+  weight_decay: 0.01
+  warmup_steps: 5
+  mask_rate: 0.15
+  heldout_fraction: 0.05
+  seed: 0
+
+finetune:
+  batch_size: 16
+  max_epochs: 3
+  patience: 2
+  head_lr: 0.003
+  encoder_lr_grid: [0.0003, 0.001]
+  weight_decay: 0.01
+  seeds: [0, 1]
+
+mlp:
+  hidden: 32
+  dropout: 0.2
+  batch_size: 32
+  max_epochs: 15
+  patience: 4
+  lr_grid: [0.001, 0.003]
+  weight_decay: 0.0001
+  seeds: [0, 1]
+
+baselines:
+  logreg_pca_C: [0.1, 1.0]
+  logreg_genes_C: [0.01, 0.1]
+  probe_C: [0.1, 1.0]
+  knn_k: [5, 15]
+  max_iter: 2000
+
+eval:
+  primary_metric: dominant_acc
+  selection_metric: log_loss
+  bootstrap_reps: 50
+  seed: 0
+  label_fractions: [0.5, 1.0]
+
+marker_genes: [Gene000, Gene012, Gene024]

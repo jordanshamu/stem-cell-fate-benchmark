@@ -1,0 +1,119 @@
+# Every setting the benchmark uses. Written before any model saw the data.
+# Changing anything below after the test run changes the config hash, and the
+# test stage will refuse to run again without a recorded reason.
+
+data:
+  base_url: https://kleintools.hms.harvard.edu/paper_websites/state_fate2020/
+  files:
+    counts: stateFate_inVitro_normed_counts.mtx.gz
+    genes: stateFate_inVitro_gene_names.txt.gz
+    clones: stateFate_inVitro_clone_matrix.mtx.gz
+    metadata: stateFate_inVitro_metadata.txt.gz
+  raw_dir: data/raw
+  processed_dir: data/processed
+  manifest: configs/data_manifest.json
+
+paths:
+  results: results
+  models: models
+  figures: figures
+  readme: README.md
+
+metadata_columns:
+  time: Time point
+  annotation: Cell type annotation
+  population: Starting population
+  well: Well
+  library: Library
+  spring_x: SPRING-x
+  spring_y: SPRING-y
+
+labels:
+  origin_time: 2          # predict from day-2 cells
+  fate_times: [4, 6]      # ...using what their clone-mates became on days 4 and 6
+  undiff_label: undiff
+  require_undiff_at_origin: true   # only cells not yet differentiated on day 2
+  min_mature_relatives: 1
+  neutrophil_label: Neutrophil
+  monocyte_label: Monocyte
+
+splits:
+  salt: fatebench-v1      # clone -> bucket = sha256("salt:clone") mod 100
+  train_buckets: 60       # 0-59 train, 60-79 val, 80-99 test
+  val_buckets: 20
+
+features:
+  n_genes: 2000           # highly variable genes, chosen on training-clone and unbarcoded cells only
+  n_bins: 20
+  min_mean: 0.0125
+  n_pcs: 50
+  reference_sample: 30000 # cells used to fit the gene scaler and PCA
+  seed: 0
+
+tokenizer:
+  context_length: 128
+
+encoder:
+  d_model: 128
+  n_layers: 4
+  n_heads: 4
+  d_ff: 512
+  dropout: 0.1
+
+pretrain:
+  max_minutes: 75
+  max_steps: 20000
+  batch_size: 64
+  lr: 0.0005
+  weight_decay: 0.01
+  warmup_steps: 300
+  mask_rate: 0.15
+  heldout_fraction: 0.02  # reference cells kept out to watch the masked-gene loss
+  seed: 0
+
+finetune:
+  batch_size: 32
+  max_epochs: 12
+  patience: 3
+  head_lr: 0.001
+  encoder_lr_grid: [0.0001, 0.0003]   # chosen on validation log loss with seed 0
+  weight_decay: 0.01
+  seeds: [0, 1, 2]
+
+mlp:
+  hidden: 256
+  dropout: 0.3
+  batch_size: 64
+  max_epochs: 40
+  patience: 5
+  lr_grid: [0.0003, 0.001]
+  weight_decay: 0.0001
+  seeds: [0, 1, 2]
+
+baselines:
+  logreg_pca_C: [0.01, 0.1, 1.0]
+  logreg_genes_C: [0.001, 0.01, 0.1]
+  probe_C: [0.01, 0.1, 1.0]
+  knn_k: [10, 30, 100]
+  max_iter: 3000
+
+eval:
+  primary_metric: dominant_acc
+  selection_metric: log_loss      # hyperparameters are chosen on validation log loss
+  bootstrap_reps: 1000
+  seed: 0
+  label_fractions: [0.1, 0.25, 0.5, 1.0]
+
+marker_genes:  # fixed before the run, used only to inspect the learned gene embeddings
+  - Gata1
+  - Klf1
+  - Pf4
+  - Itga2b
+  - Mpo
+  - Elane
+  - Csf1r
+  - Irf8
+  - Prss34
+  - Cpa3
+  - Siglech
+  - Dntt
