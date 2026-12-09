@@ -229,11 +229,11 @@
       53
     ]
   },
-  "config_hash": "324342d4aa0325a2",
+  "config_hash": "28153bdccd425874",
   "seconds": {
     "read_and_split": 0.2,
-    "pass1_gene_moments": 50.3,
-    "pass2_extract": 47.0,
-    "total": 106.7
+    "pass1_gene_moments": 49.4,
+    "pass2_extract": 46.4,
+    "total": 105.2
   }
 }

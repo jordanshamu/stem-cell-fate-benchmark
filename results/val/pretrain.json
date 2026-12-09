@@ -1,14 +1,33 @@
 {
-  "steps": 2186,
-  "planned_steps": 2186,
-  "epochs": 1.29,
-  "cells_seen": 139848,
+  "steps": 3630,
+  "planned_steps": 3630,
+  "epochs": 2.14,
+  "cells_seen": 232208,
   "train_cells": 108680,
   "heldout_cells": 2318,
-  "seconds": 2957.7,
+  "seconds": 4508.5,
+  "budget_seconds": 4500.0,
+  "stopped_by": "planned steps",
+  "plans": [
+    {
+      "at_step": 20,
+      "ms_per_step": 1172.9,
+      "planned_steps": 3697
+    },
+    {
+      "at_step": 100,
+      "ms_per_step": 1199.7,
+      "planned_steps": 3615
+    },
+    {
+      "at_step": 250,
+      "ms_per_step": 1194.9,
+      "planned_steps": 3630
+    }
+  ],
   "heldout_loss_start": 7.62027781653492,
-  "heldout_loss_end": 4.484356393242952,
-  "heldout_acc_end": 0.0839970164336758,
+  "heldout_loss_end": 4.038738360599668,
+  "heldout_acc_end": 0.11787493082457111,
   "chance_acc": 0.0005,
   "most_common_gene_acc": 0.005318634677678347,
   "most_common_gene_at_rank_acc": 0.0055845663882792,
@@ -20,81 +39,74 @@
       "heldout_acc": 0.0005293424123577392
     },
     {
-      "step": 218,
-      "seconds": 287.7,
-      "train_loss": 7.009546279907227,
-      "heldout_loss": 6.986955288729405,
-      "heldout_acc": 0.006183681817088136
+      "step": 363,
+      "seconds": 431.8,
+      "train_loss": 6.789308071136475,
+      "heldout_loss": 6.780978109313343,
+      "heldout_acc": 0.008469478597723828
     },
     {
-      "step": 436,
-      "seconds": 571.8,
-      "train_loss": 6.5716938972473145,
-      "heldout_loss": 6.515282086425864,
-      "heldout_acc": 0.010466543153437117
+      "step": 726,
+      "seconds": 880.2,
+      "train_loss": 5.410423278808594,
+      "heldout_loss": 5.391290510978028,
+      "heldout_acc": 0.03192897187266909
     },
     {
-      "step": 654,
-      "seconds": 859.1,
-      "train_loss": 5.602097988128662,
-      "heldout_loss": 5.566999154974202,
-      "heldout_acc": 0.026876157936527034
+      "step": 1089,
+      "seconds": 1326.9,
+      "train_loss": 4.906912326812744,
+      "heldout_loss": 4.843256132317181,
+      "heldout_acc": 0.05584562450374149
     },
     {
-      "step": 872,
-      "seconds": 1144.7,
-      "train_loss": 5.241742134094238,
-      "heldout_loss": 5.150024881067136,
-      "heldout_acc": 0.04148119631385193
+      "step": 1452,
+      "seconds": 1777.1,
+      "train_loss": 4.56259298324585,
+      "heldout_loss": 4.535177397379755,
+      "heldout_acc": 0.07730805322297346
     },
     {
-      "step": 1090,
-      "seconds": 1431.5,
-      "train_loss": 4.919486999511719,
-      "heldout_loss": 4.903552904305945,
-      "heldout_acc": 0.053271095498183395
+      "step": 1815,
+      "seconds": 2233.0,
+      "train_loss": 4.350959777832031,
+      "heldout_loss": 4.345314060206684,
+      "heldout_acc": 0.09027694232573807
     },
     {
-      "step": 1308,
-      "seconds": 1726.0,
-      "train_loss": 4.84374475479126,
-      "heldout_loss": 4.737976325343885,
-      "heldout_acc": 0.06270301484564857
+      "step": 2178,
+      "seconds": 2689.0,
+      "train_loss": 4.305898666381836,
+      "heldout_loss": 4.220911573547391,
+      "heldout_acc": 0.10057505834797045
     },
     {
-      "step": 1526,
-      "seconds": 2019.6,
-      "train_loss": 4.694708824157715,
-      "heldout_loss": 4.624272468456568,
-      "heldout_acc": 0.07379514448641755
+      "step": 2541,
+      "seconds": 3144.9,
+      "train_loss": 4.218301773071289,
+      "heldout_loss": 4.139872837633426,
+      "heldout_acc": 0.1082745843459012
     },
     {
-      "step": 1744,
-      "seconds": 2314.4,
-      "train_loss": 4.5442094802856445,
-      "heldout_loss": 4.555619103758068,
-      "heldout_acc": 0.07795770072904887
+      "step": 2904,
+      "seconds": 3593.0,
+      "train_loss": 4.177892208099365,
+      "heldout_loss": 4.0896798989268035,
+      "heldout_acc": 0.1132070931883256
     },
     {
-      "step": 1962,
-      "seconds": 2606.5,
-      "train_loss": 4.562122344970703,
-      "heldout_loss": 4.51236475545734,
-      "heldout_acc": 0.08353985707754866
+      "step": 3267,
+      "seconds": 4037.5,
+      "train_loss": 4.175729751586914,
+      "heldout_loss": 4.057678403290119,
+      "heldout_acc": 0.11609441543754963
     },
     {
-      "step": 2180,
-      "seconds": 2902.4,
-      "train_loss": 4.5032806396484375,
-      "heldout_loss": 4.4849839887313605,
-      "heldout_acc": 0.08467072495849474
-    },
-    {
-      "step": 2186,
-      "seconds": 2926.7,
-      "train_loss": 4.567214012145996,
-      "heldout_loss": 4.484356393242952,
-      "heldout_acc": 0.0839970164336758
+      "step": 3630,
+      "seconds": 4480.6,
+      "train_loss": 4.035290718078613,
+      "heldout_loss": 4.038738360599668,
+      "heldout_acc": 0.11787493082457111
     }
   ],
   "encoder": {
@@ -108,11 +120,11 @@
   },
   "parameters": 1066112,
   "provenance": {
-    "git_commit": "e54ca2adb95200a29ba44c55890172c9459604a5",
-    "code_changes_not_committed": true,
-    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48387261229",
-    "ci_run_number": "2",
-    "runner": "GitHub Actions 1000000003",
+    "git_commit": "542567bd8f378c3b52e53a41fe62495a10402911",
+    "code_changes_not_committed": false,
+    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48414210397",
+    "ci_run_number": "3",
+    "runner": "GitHub Actions 1000000004",
     "python": "3.12.16",
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "cpu_count": 2,
@@ -123,7 +135,7 @@
       "scikit-learn": "1.10.0",
       "torch": "2.15.0+cpu"
     },
-    "finished_utc": "2026-12-09T20:26:21Z",
-    "seconds": 2962.0
+    "finished_utc": "2026-12-09T23:12:34Z",
+    "seconds": 4528.9
   }
 }

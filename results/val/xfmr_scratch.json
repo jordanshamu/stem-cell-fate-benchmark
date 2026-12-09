@@ -17,14 +17,21 @@
       "val_log_loss": 1.212510347366333,
       "best_epoch": 2,
       "epochs_run": 5,
-      "seconds": 133.5
+      "seconds": 119.7
     },
     {
       "lr": 0.0003,
       "val_log_loss": 1.1846927404403687,
       "best_epoch": 2,
       "epochs_run": 5,
-      "seconds": 131.8
+      "seconds": 119.6
+    },
+    {
+      "lr": 0.001,
+      "val_log_loss": 1.2759954929351807,
+      "best_epoch": 3,
+      "epochs_run": 6,
+      "seconds": 143.2
     }
   ],
   "metrics": {
@@ -101,19 +108,19 @@
     }
   ],
   "timing": {
-    "train_seconds": 417.5,
-    "search_seconds": 551.0,
-    "predict_ms_per_1k_cells": 18826.81,
+    "train_seconds": 384.1,
+    "search_seconds": 647.0,
+    "predict_ms_per_1k_cells": 16603.21,
     "note": "test-stage records load frozen weights; training time is in the validation record"
   },
   "notes": {},
-  "config_hash": "324342d4aa0325a2",
+  "config_hash": "28153bdccd425874",
   "provenance": {
-    "git_commit": "e54ca2adb95200a29ba44c55890172c9459604a5",
-    "code_changes_not_committed": true,
-    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48387261229",
-    "ci_run_number": "2",
-    "runner": "GitHub Actions 1000000003",
+    "git_commit": "542567bd8f378c3b52e53a41fe62495a10402911",
+    "code_changes_not_committed": false,
+    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48414210397",
+    "ci_run_number": "3",
+    "runner": "GitHub Actions 1000000004",
     "python": "3.12.16",
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "cpu_count": 2,
@@ -124,7 +131,7 @@
       "scikit-learn": "1.10.0",
       "torch": "2.15.0+cpu"
     },
-    "finished_utc": "2026-12-09T20:36:23Z",
-    "seconds": 559.7
+    "finished_utc": "2026-12-09T23:24:17Z",
+    "seconds": 654.9
   }
 }

@@ -4,7 +4,7 @@
   "n_cells": 397,
   "n_clones": 280,
   "chosen": {
-    "lr": 0.0003,
+    "lr": 0.0001,
     "seeds": [
       0,
       1,
@@ -14,106 +14,113 @@
   "candidates": [
     {
       "lr": 0.0001,
-      "val_log_loss": 1.1226141452789307,
+      "val_log_loss": 1.108885645866394,
       "best_epoch": 3,
       "epochs_run": 6,
-      "seconds": 165.3
+      "seconds": 143.8
     },
     {
       "lr": 0.0003,
-      "val_log_loss": 1.1095479726791382,
+      "val_log_loss": 1.1089534759521484,
+      "best_epoch": 3,
+      "epochs_run": 6,
+      "seconds": 144.5
+    },
+    {
+      "lr": 0.001,
+      "val_log_loss": 1.1129194498062134,
       "best_epoch": 2,
       "epochs_run": 5,
-      "seconds": 136.1
+      "seconds": 119.9
     }
   ],
   "metrics": {
     "dominant_acc": {
-      "value": 0.656,
+      "value": 0.6453333333333333,
       "ci95": [
-        0.6,
-        0.7120448079196601
+        0.5885234022960744,
+        0.7065173390439348
       ]
     },
     "macro_f1": {
-      "value": 0.29936760026594544,
+      "value": 0.2804758455316721,
       "ci95": [
-        0.2612015255018661,
-        0.3880582069022913
+        0.2539059673952627,
+        0.36387088516594973
       ]
     },
     "log_loss": {
-      "value": 1.07549358898305,
+      "value": 1.0915157560140254,
       "ci95": [
-        0.9460556165867375,
-        1.2192316258137537
+        0.9516379438137026,
+        1.2436793076926658
       ]
     },
     "nm_auroc": {
-      "value": 0.8503142478233293,
+      "value": 0.8385515770051317,
       "ci95": [
-        0.7875289764085363,
-        0.9084323093636594
+        0.7706193754927894,
+        0.8985863729883112
       ]
     },
     "nm_pearson": {
-      "value": 0.6098326208307768,
+      "value": 0.5937619041582713,
       "ci95": [
-        0.4985531480095889,
-        0.7084637948320158
+        0.4789012255314122,
+        0.6937768259812236
       ]
     },
     "ece": {
-      "value": 0.05916680238021714,
+      "value": 0.047076597849382465,
       "ci95": [
-        0.04527134108480641,
-        0.11526172859823011
+        0.028959445402117378,
+        0.10226012714920546
       ]
     }
   },
   "per_seed": [
     {
       "seed": 0,
-      "dominant_acc": 0.64,
-      "macro_f1": 0.28302437817089515,
-      "log_loss": 1.1094971473358017,
-      "nm_auroc": 0.8501989275211901,
-      "nm_pearson": 0.5938085219412051,
-      "ece": 0.047257144885065494
+      "dominant_acc": 0.6453333333333333,
+      "macro_f1": 0.279306642939593,
+      "log_loss": 1.108819847603947,
+      "nm_auroc": 0.8371677333794615,
+      "nm_pearson": 0.5890130809094655,
+      "ece": 0.0268018616281999
     },
     {
       "seed": 1,
-      "dominant_acc": 0.6053333333333333,
-      "macro_f1": 0.23449135552508907,
-      "log_loss": 1.1269479698200784,
-      "nm_auroc": 0.848353802686963,
-      "nm_pearson": 0.6146765020628566,
-      "ece": 0.04774912905770833
+      "dominant_acc": 0.6453333333333333,
+      "macro_f1": 0.2741424122606676,
+      "log_loss": 1.1118681891714066,
+      "nm_auroc": 0.8442022718099521,
+      "nm_pearson": 0.6068576495827718,
+      "ece": 0.056656591639355325
     },
     {
       "seed": 2,
-      "dominant_acc": 0.6533333333333333,
-      "macro_f1": 0.30998526874763266,
-      "log_loss": 1.1131490416875807,
-      "nm_auroc": 0.8403967018393588,
-      "nm_pearson": 0.5913223226166979,
-      "ece": 0.06413132932341455
+      "dominant_acc": 0.6293333333333333,
+      "macro_f1": 0.2732830252672275,
+      "log_loss": 1.1078881259720657,
+      "nm_auroc": 0.8230986565184801,
+      "nm_pearson": 0.559924506894856,
+      "ece": 0.034154643174024085
     }
   ],
   "timing": {
-    "train_seconds": 422.1,
-    "search_seconds": 587.4,
-    "predict_ms_per_1k_cells": 17521.89,
+    "train_seconds": 479.2,
+    "search_seconds": 743.6,
+    "predict_ms_per_1k_cells": 16613.04,
     "note": "test-stage records load frozen weights; training time is in the validation record"
   },
   "notes": {},
-  "config_hash": "324342d4aa0325a2",
+  "config_hash": "28153bdccd425874",
   "provenance": {
-    "git_commit": "e54ca2adb95200a29ba44c55890172c9459604a5",
-    "code_changes_not_committed": true,
-    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48387261229",
-    "ci_run_number": "2",
-    "runner": "GitHub Actions 1000000003",
+    "git_commit": "542567bd8f378c3b52e53a41fe62495a10402911",
+    "code_changes_not_committed": false,
+    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48414210397",
+    "ci_run_number": "3",
+    "runner": "GitHub Actions 1000000004",
     "python": "3.12.16",
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "cpu_count": 2,
@@ -124,7 +131,7 @@
       "scikit-learn": "1.10.0",
       "torch": "2.15.0+cpu"
     },
-    "finished_utc": "2026-12-09T20:46:19Z",
-    "seconds": 595.6
+    "finished_utc": "2026-12-09T23:36:48Z",
+    "seconds": 751.4
   }
 }

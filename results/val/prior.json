@@ -57,13 +57,13 @@
     "note": "test-stage records load frozen weights; training time is in the validation record"
   },
   "notes": {},
-  "config_hash": "324342d4aa0325a2",
+  "config_hash": "28153bdccd425874",
   "provenance": {
-    "git_commit": "e54ca2adb95200a29ba44c55890172c9459604a5",
-    "code_changes_not_committed": true,
-    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48387261229",
-    "ci_run_number": "2",
-    "runner": "GitHub Actions 1000000003",
+    "git_commit": "542567bd8f378c3b52e53a41fe62495a10402911",
+    "code_changes_not_committed": false,
+    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48414210397",
+    "ci_run_number": "3",
+    "runner": "GitHub Actions 1000000004",
     "python": "3.12.16",
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "cpu_count": 2,
@@ -74,7 +74,7 @@
       "scikit-learn": "1.10.0",
       "torch": "2.15.0+cpu"
     },
-    "finished_utc": "2026-12-09T20:26:22Z",
+    "finished_utc": "2026-12-09T23:12:35Z",
     "seconds": 1.1
   }
 }

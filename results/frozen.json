@@ -11,7 +11,7 @@
       "C": 0.001
     },
     "mlp_genes": {
-      "lr": 0.0003,
+      "lr": 0.0001,
       "seeds": [
         0,
         1,
@@ -20,15 +20,15 @@
       "weights": {
         "0": {
           "file": "mlp_genes_seed0.pt",
-          "sha256": "d4d55de552a9a43cd8d2cab7fa8bb903a991196d8abbd58da395b2236c62f638"
+          "sha256": "9deb0971f1dc142c087b0c64ee8b467dfbe83f63c580860c2a6a45f730ee0216"
         },
         "1": {
           "file": "mlp_genes_seed1.pt",
-          "sha256": "ca596d82a4a5d87bc08c63ddf56057b04cd5e5c972fef1cff2890f4c17656cdc"
+          "sha256": "8c58c2fdee000030c7473478a264465b8207a5fe158fcfcd2e9a1f8cf5cef45f"
         },
         "2": {
           "file": "mlp_genes_seed2.pt",
-          "sha256": "29bff2cc338f5195a8dee7a6b479a879660962e531246cc7426ff3bfb9f7bee5"
+          "sha256": "f857630582758b7f5a9cb98b15655a330bbc78358284ca3f5a777efddf17ec7c"
         }
       }
     },
@@ -58,7 +58,7 @@
       }
     },
     "xfmr_pretrained": {
-      "lr": 0.0003,
+      "lr": 0.0001,
       "seeds": [
         0,
         1,
@@ -67,30 +67,30 @@
       "weights": {
         "0": {
           "file": "xfmr_pretrained_seed0.pt",
-          "sha256": "7e8bbe437167c4af3ebc5bda6e136472fd28860ce40e4d2af227775fd1eaa5b5"
+          "sha256": "8ecb896afc56023ad581b1189f924d8952416fe10a4643c66b0600c7734a7fdb"
         },
         "1": {
           "file": "xfmr_pretrained_seed1.pt",
-          "sha256": "adab23c811f5510e8857f5f9497742e6642b9c696667ebbcc40f167b3fd28c60"
+          "sha256": "5a1cc8f20cafb10df78f468cc1651753e21ea4913e009e9a0608fed012151531"
         },
         "2": {
           "file": "xfmr_pretrained_seed2.pt",
-          "sha256": "1f6c13e4ac6a59516ea9ea7eb02876375273c81b40d7c50828e9113e4439bdd5"
+          "sha256": "477466bacbce32deb86c5f9256abdda3bf9c6d71cb64e6caeb18a06c2fe2f8f6"
         }
       }
     }
   },
-  "encoder_sha256": "baf02d5adb9499f1721eef4d928573d4bfe57629b875c6ca44696057d00d607f",
+  "encoder_sha256": "6b5a5e7ae7596392f31d4301e3a9ab9c655264efe5eb9e58edf875587f7071fc",
   "reference_baseline": "logreg_pca",
-  "config_hash": "324342d4aa0325a2",
+  "config_hash": "28153bdccd425874",
   "split_manifest_sha256": "fd487e51ff5b5a764dfba297f4b67e00d10e409e89998987e55665460349bf56",
-  "data_summary_config_hash": "324342d4aa0325a2",
+  "data_summary_config_hash": "28153bdccd425874",
   "frozen_by": {
-    "git_commit": "e54ca2adb95200a29ba44c55890172c9459604a5",
-    "code_changes_not_committed": true,
-    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48387261229",
-    "ci_run_number": "2",
-    "runner": "GitHub Actions 1000000003",
+    "git_commit": "542567bd8f378c3b52e53a41fe62495a10402911",
+    "code_changes_not_committed": false,
+    "ci_run_url": "https://github.com/jordanshamu/stem-cell-fate-benchmark/actions/runs/48414210397",
+    "ci_run_number": "3",
+    "runner": "GitHub Actions 1000000004",
     "python": "3.12.16",
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "cpu_count": 2,
@@ -101,7 +101,7 @@
       "scikit-learn": "1.10.0",
       "torch": "2.15.0+cpu"
     },
-    "finished_utc": "2026-12-09T20:46:19Z",
+    "finished_utc": "2026-12-09T23:36:48Z",
     "seconds": null
   }
 }
