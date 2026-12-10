@@ -65,7 +65,7 @@ def cmd_report(args) -> None:
 
     cfg = load_config(args.config)
     p = _paths(cfg)
-    ok = report(cfg, p["results"], p["figures"], p["readme"], check=args.check)
+    ok = report(cfg, p["results"], p["figures"], p["readme"], check=args.check, figures=not args.no_figures)
     if args.check and not ok:
         print("README results block is out of date: run `fatebench report`", file=sys.stderr)
         sys.exit(1)
@@ -116,6 +116,7 @@ def main(argv: list[str] | None = None) -> None:
     sp.add_argument("--no-extras", action="store_true", help="skip leakage and label-efficiency analyses")
     sp = add("report", cmd_report, "write README tables and figures from results files")
     sp.add_argument("--check", action="store_true", help="fail if the README is out of date")
+    sp.add_argument("--no-figures", action="store_true", help="update the README text only")
     sp = add("smoke", cmd_smoke, "run everything on the fixture")
     sp.set_defaults(config="configs/fixture.yaml")
 

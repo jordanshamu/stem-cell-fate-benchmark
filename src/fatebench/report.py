@@ -154,9 +154,11 @@ def render_block(R: dict) -> str:
     n_test, c_test = _counts(data, "test")
     n_val, c_val = _counts(data, "val")
     n_tr, c_tr = _counts(data, "train")
+    per_clone = (n_tr + n_val + n_test) / max(c_tr + c_val + c_test, 1)
     L += [f"**Data.** {data['n_cells']:,} cells, {data['n_clones']:,} clones. Labeled day-2 cells: "
           f"{n_tr:,} for training ({c_tr:,} clones), {n_val:,} for validation ({c_val:,} clones), "
-          f"{n_test:,} for test ({c_test:,} clones). Fates: {', '.join(data['fates'])}.", ""]
+          f"{n_test:,} for test ({c_test:,} clones), {per_clone:.2f} per clone on average. "
+          f"Fates: {', '.join(data['fates'])}.", ""]
 
     if test:
         any_rec = next(iter(test.values()))
@@ -238,6 +240,11 @@ def render_block(R: dict) -> str:
     if val:
         cpu = next(iter(val.values()))["provenance"].get("cpu_count")
         L += [f"### Cost on {cpu} CPU cores", ""] + _cost_table(val, test or {}, data) + [""]
+        if pt:
+            L += [f"Training times leave out pretraining ({pt['seconds'] / 60:.0f} minutes, shared by both "
+                  "pretrained models). Prediction times cover the model alone, not computing its inputs "
+                  "(PCA projection, tokenization, or the frozen encoder's embeddings for the frozen model). "
+                  "The transformers and the MLP average three seeds, so they predict three times.", ""]
         L += [f"Validation run: {_provenance(next(iter(val.values())))}.", ""]
     L.append(END)
     return "\n".join(L)
@@ -360,7 +367,7 @@ def fig_label_efficiency(R: dict, out: Path, mode: str) -> None:
     _style(ax, T)
     ax.grid(axis="y", color=T["grid"], linewidth=0.6)
     arms = [a for a in ORDER if a in set(df["arm"])]
-    ends = []
+    starts = []
     for arm in arms:
         d = df[df.arm == arm].sort_values("train_clones")
         color = T["series"][ENTITY_SLOT[arm]]
@@ -368,21 +375,20 @@ def fig_label_efficiency(R: dict, out: Path, mode: str) -> None:
                 solid_joinstyle="round", label=NAMES[arm])
         ax.plot(d["train_clones"], d["acc"], "o", color=color, markersize=6,
                 markeredgecolor=T["surface"], markeredgewidth=1.2)
-        ends.append((float(d["acc"].iloc[-1]), arm, float(d["train_clones"].iloc[-1])))
-    # end labels with a leader when ends sit close together
-    ends.sort()
+        starts.append((float(d["acc"].iloc[0]), arm, float(d["train_clones"].iloc[0])))
+    # the lines meet on the right, so label them on the left, where they sit apart
+    starts.sort()
     placed = []
-    gap = (df["acc"].max() - df["acc"].min()) * 0.09 or 0.01
-    for v, arm, x in ends:
+    gap = (df["acc"].max() - df["acc"].min()) * 0.07 or 0.01
+    for v, arm, x in starts:
         y = v if not placed or v - placed[-1] >= gap else placed[-1] + gap
         placed.append(y)
-        ax.annotate(NAMES[arm], (x, v), xytext=(x * 1.08, y), fontsize=8, color=T["ink"], va="center",
-                    arrowprops={"arrowstyle": "-", "color": T["axis"], "linewidth": 0.6} if abs(y - v) > 1e-9 else None)
+        ax.annotate(NAMES[arm], (x, v), xytext=(x * 0.9, y), fontsize=8, color=T["ink"], va="center", ha="right")
     ax.set_xscale("log")
     xt = sorted(df["train_clones"].unique())
     ax.set_xticks(xt, [f"{int(v):,}" for v in xt])
     ax.minorticks_off()
-    ax.set_xlim(min(xt) * 0.85, max(xt) * 2.6)
+    ax.set_xlim(min(xt) * 0.25, max(xt) * 1.15)
     ax.set_xlabel("Training clones (log scale)", fontsize=8.5, color=T["ink2"])
     ax.set_title("Dominant-fate accuracy on the test set as training labels shrink",
                  loc="left", fontsize=9.5, color=T["ink"], pad=8)
@@ -410,8 +416,8 @@ def fig_pretraining(R: dict, out: Path, mode: str) -> None:
                 xytext=(6, 0), textcoords="offset points", va="center", fontsize=8, color=T["ink"])
     b = pt["most_common_gene_at_rank_acc"]
     ax.axhline(b, color=T["muted"], linewidth=0.9)
-    ax.annotate(f"guess the most common gene at that rank: {b:.1%}", (h["step"].iloc[0], b),
-                xytext=(0, 4), textcoords="offset points", fontsize=7.5, color=T["ink2"])
+    ax.annotate(f"guess the most common gene at that rank: {b:.1%}", (h["step"].iloc[-1], b),
+                xytext=(0, 4), textcoords="offset points", fontsize=7.5, color=T["ink2"], ha="right")
     ax.set_xlabel("Pretraining step", fontsize=8.5, color=T["ink2"])
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
     ax.set_title("Held-out masked-gene accuracy during pretraining", loc="left", fontsize=9.5, color=T["ink"], pad=8)
@@ -460,7 +466,7 @@ def fig_landscape(R: dict, out: Path, mode: str, processed_dir: Path, results_di
         sel = ann == name
         axes[0].scatter(x[sel], y[sel], s=0.6, color=color, linewidths=0, rasterized=True, label=label)
     axes[0].set_title("All cells, days 2 to 6 (paper's layout)", loc="left", fontsize=9.5, color=T["ink"])
-    leg = axes[0].legend(loc="lower left", frameon=False, fontsize=7.5, markerscale=10)
+    leg = axes[0].legend(loc="upper right", frameon=False, fontsize=7.5, markerscale=10)
     for t in leg.get_texts():
         t.set_color(T["ink2"])
     for ax, values, title in ((axes[1], test["nm_bias"], "Day-2 test cells: what their sisters became"),
@@ -499,10 +505,11 @@ def make_figures(R: dict, cfg: dict, results_dir: Path, figures_dir: Path) -> li
     return sorted(set(made))
 
 
-def report(cfg: dict, results_dir: Path, figures_dir: Path, readme: Path, check: bool = False) -> bool:
+def report(cfg: dict, results_dir: Path, figures_dir: Path, readme: Path, check: bool = False,
+           figures: bool = True) -> bool:
     R = load(results_dir)
     block = render_block(R)
     ok = update_readme(readme, block, check)
-    if not check:
+    if not check and figures:
         make_figures(R, cfg, results_dir, figures_dir)
     return ok
