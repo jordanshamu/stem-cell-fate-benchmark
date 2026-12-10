@@ -290,9 +290,9 @@ this benchmark's, so they are context, not a head-to-head comparison.
   gene embeddings recover known lineage programs, yet they predicted fate worse than
   PCA. Both checks are needed.
 - **On a small test set, most rankings are noise.** With 376 test cells from 267 clones,
-  differences of half a point mean nothing. Paired bootstrap over clones separated those
-  from the one difference that held, the transformer's lower neutrophil-versus-monocyte
-  AUROC.
+  the accuracy gaps between trained models (half a point to a few points) mean nothing.
+  Paired bootstrap over clones separated them from the differences that held, such as
+  the transformer's lower neutrophil-versus-monocyte AUROC.
 
 ## Design choices
 
