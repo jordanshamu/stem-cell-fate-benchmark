@@ -466,7 +466,8 @@ def fig_landscape(R: dict, out: Path, mode: str, processed_dir: Path, results_di
         sel = ann == name
         axes[0].scatter(x[sel], y[sel], s=0.6, color=color, linewidths=0, rasterized=True, label=label)
     axes[0].set_title("All cells, days 2 to 6 (paper's layout)", loc="left", fontsize=9.5, color=T["ink"])
-    leg = axes[0].legend(loc="upper right", frameon=False, fontsize=7.5, markerscale=10)
+    leg = axes[0].legend(loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=3, frameon=False,
+                         fontsize=7.5, markerscale=10, handletextpad=0.2, columnspacing=1.0)
     for t in leg.get_texts():
         t.set_color(T["ink2"])
     for ax, values, title in ((axes[1], test["nm_bias"], "Day-2 test cells: what their sisters became"),
